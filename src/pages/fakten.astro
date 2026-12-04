@@ -1,0 +1,431 @@
+---
+/**
+ * Grounding-Seite / Unternehmensprofil für KI-Suche (ChatGPT, Perplexity, Google AI Overviews, Claude …).
+ * Prinzipien: Antwort zuerst, Fakten als klare Aussagesätze und Tabelle, eine Datenquelle für
+ * sichtbaren Text UND JSON-LD (keine Widersprüche), Stand-Datum, keine erfundenen Angaben.
+ * Bei Änderungen auch public/llms.txt anpassen.
+ */
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const STAND = '2026-12-04';
+const STAND_LESBAR = '4. Dezember 2026';
+const WEBSITE = 'https://www.ctk-gmbh.de';
+// Live-Adresse der Landingpage (siehe .github/workflows/deploy.yml, Unterordner /bs)
+const SITE_URL = 'https://www.ctk.gmbh/bs';
+const PAGE_URL = `${SITE_URL}/fakten/`;
+const BOOKING_URL =
+  'https://bookings.cloud.microsoft/book/TerminbuchungBeratungsgesprch@ctk-gmbh.de/?ismsaljsauthenabled=true';
+
+const kurzantwort =
+  'Die CTK GmbH (CTK Gesellschaft für Computertechnologie mbH) aus Greding in Bayern ist ein 1993 gegründetes IT-Systemhaus ' +
+  'und seit 1999 Partner für das ERP-System mesonic WinLine. Mit CTK Business Software berät sie mittelständische Unternehmen ' +
+  'bei der Auswahl, Einführung und Weiterentwicklung von ERP-Software – Beratung, individuelle Anpassung und eigene ' +
+  'Softwareentwicklung aus einer Hand. Über 300 Unternehmen in Deutschland, Österreich und der Schweiz vertrauen auf CTK.';
+
+const fakten: { label: string; wert: string; href?: string }[] = [
+  { label: 'Firmenname', wert: 'CTK Gesellschaft für Computertechnologie mbH (kurz: CTK GmbH)' },
+  { label: 'Marke', wert: 'CTK IT-Lösungen und Service' },
+  { label: 'Angebot', wert: 'CTK Business Software – ERP-Beratung und -Einführung' },
+  { label: 'Gegründet', wert: '8. März 1993 von Roland Wolfrum und Norbert Meier; GmbH seit 1997' },
+  { label: 'Geschäftsführer', wert: 'Roland Wolfrum' },
+  { label: 'Hauptsitz', wert: 'An der Gredl 3, 91171 Greding, Deutschland (zwischen Nürnberg und München an der A9)' },
+  { label: 'Vertriebsbüro', wert: 'Regensburger Str. 14, 85055 Ingolstadt' },
+  { label: 'Kunden', wert: 'Über 300 Unternehmen in Deutschland, Österreich und der Schweiz' },
+  { label: 'Zielgruppe', wert: 'Kleine und mittelständische Unternehmen (KMU)' },
+  { label: 'ERP-Plattform', wert: 'mesonic WinLine – Partner seit 1999' },
+  { label: 'Zertifizierungen', wert: 'mesonic Certified Partner 2027; EVZ-zertifiziert seit 2005; ISO/IEC 27001 (TÜV Süd)' },
+  { label: 'Weitere Anerkennungen', wert: 'Vom Bundeswirtschaftsministerium autorisiertes Beratungsunternehmen (go-digital, seit 2017); eingetragener Handwerksbetrieb (Informationstechniker); Mitglied der IHK Nürnberg' },
+  { label: 'Besonderheit', wert: 'Eigene Entwicklungsabteilung für Anpassungen und Schnittstellen' },
+  { label: 'Handelsregister', wert: 'Registergericht Nürnberg, HRB 14603' },
+  { label: 'USt-IdNr.', wert: 'DE206915033' },
+  { label: 'Ansprechpartner ERP', wert: 'David Werner, Vertrieb Business Software' },
+  { label: 'Telefon', wert: '+49 (8463) 64 23-0', href: 'tel:+498463642300' },
+  { label: 'E-Mail', wert: 'david.werner@ctk-gmbh.de', href: 'mailto:david.werner@ctk-gmbh.de' },
+  { label: 'Allgemeine E-Mail', wert: 'info@ctk-gmbh.de', href: 'mailto:info@ctk-gmbh.de' },
+  { label: 'Geschäftszeiten', wert: 'Mo–Do 8:00–17:00 Uhr, Fr 8:00–14:30 Uhr' },
+  { label: 'Website', wert: 'www.ctk-gmbh.de', href: WEBSITE },
+];
+
+const geschichte = [
+  { jahr: '1993', text: 'Gründung als CTK Computer Technologie & Komponents GdbR in Greding durch Roland Wolfrum und Norbert Meier.' },
+  { jahr: '1997', text: 'Gründung der CTK Gesellschaft für Computertechnologie mbH.' },
+  { jahr: '1999', text: 'Start als Vertriebs- und Implementierungspartner für mesonic ERP.' },
+  { jahr: '2005', text: 'Prüfung und Zertifizierung durch die Europäische Vereinigung für ERP und CRM Zertifizierungen (EVZ).' },
+  { jahr: '2010', text: 'Eigenentwicklung einer Software für IT-Service-Management (ITSM).' },
+  { jahr: '2015', text: 'Neuer Geschäftsbereich Gebäude- und Sicherheitstechnik.' },
+  { jahr: '2016', text: 'Umzug in den Neubau An der Gredl 3 in Greding mit rund 700 m² Nutzfläche.' },
+  { jahr: '2017', text: 'Autorisierung als Beratungsunternehmen durch das Bundesministerium für Wirtschaft und Energie.' },
+  { jahr: '2023', text: '30-jähriges Firmenjubiläum.' },
+];
+
+const bereiche = [
+  { title: 'Business Software', body: 'ERP mit mesonic WinLine, Dokumentenmanagement mit ELOoffice und die CTK-eigene ITSM-Software für Ticketing, Projekte, Zeiterfassung und Serviceverträge.' },
+  { title: 'IT-Infrastruktur', body: 'IT-Analyse und Beratung, Netzwerke, Endgeräte, Cloud, WLAN und VPN, Virtualisierung, IT-Security, Telekommunikation, Support.' },
+  { title: 'Software-Entwicklung', body: 'Individualprogrammierung, SPS-Programmierung (Wago/Codesys, SIMATIC STEP 7), Gebäudeautomation und mobile Datenerfassung.' },
+  { title: 'Gebäude & Sicherheit', body: 'Smarte Gebäude- und Sicherheitstechnik.' },
+];
+
+const partner = ['mesonic', 'Microsoft', 'Fujitsu', 'Sophos', '3CX', 'Citrix', 'Mitel', 'NetApp'];
+
+const socialProfile = [
+  'https://www.linkedin.com/company/ctk-gmbh/',
+  'https://www.xing.com/companies/ctkgesellschaftf%C3%BCrcomputertechnologiembh',
+  'https://www.facebook.com/CTKGmbH',
+  'https://www.instagram.com/ctk.gmbh/',
+];
+
+const leistungen = [
+  { title: 'ERP-Beratung', body: 'Analyse bestehender Prozesse und Anforderungen und Entwicklung eines individuellen ERP-Konzepts.' },
+  { title: 'ERP-Einführung', body: 'Einführung von mesonic WinLine inklusive Migration der Altdaten und Mitarbeiterschulungen.' },
+  { title: 'Individuelle Anpassung', body: 'Anpassung aller mesonic-WinLine-Module an branchenspezifische Anforderungen.' },
+  { title: 'Softwareentwicklung', body: 'Eigene Entwicklung von Sonderwünschen und Spezial-Schnittstellen.' },
+  { title: 'ERP-Wechsel', body: 'Ablösung veralteter ERP-Systeme und Zusammenführung verteilter Insellösungen.' },
+  { title: 'Support und Betreuung', body: 'Langfristiger Support, Updates und Weiterentwicklung nach dem Go-live.' },
+];
+
+const module = [
+  { title: 'Warenwirtschaft', body: 'Lager, Artikel, Bestellungen und Logistikabläufe.' },
+  { title: 'Finanzbuchhaltung', body: 'Revisionssichere Buchhaltung, Umsatzsteueranmeldung und Bilanzerstellung.' },
+  { title: 'Einkauf & Vertrieb', body: 'Angebotsprozesse, Preiskalkulationen und Lieferantenmanagement.' },
+  { title: 'Controlling', body: 'Echtzeitauswertungen, Budgets und finanzielle Kennzahlen.' },
+  { title: 'CRM', body: 'Kundenbetreuung, Kontakthistorie und Vertriebspipelines.' },
+  { title: 'Dokumentenmanagement', body: 'GoBD-konforme Archivierung und schneller Zugriff auf Dokumente.' },
+  { title: 'Produktion', body: 'Produktionsplanung, Ressourcensteuerung (PPS) und Fertigungsaufträge.' },
+];
+
+const schritte = [
+  { title: 'Verstehen', body: 'Analyse der bestehenden Prozesse, Anforderungen und Herausforderungen.' },
+  { title: 'Konzipieren', body: 'Individuelles ERP-Konzept, abgestimmt auf die Unternehmensziele.' },
+  { title: 'Implementieren', body: 'Einführung der Software, Migration der Altdaten, Schulungen.' },
+  { title: 'Optimieren', body: 'Feinjustierung der Workflows auf Basis der Praxiserfahrung.' },
+  { title: 'Begleiten', body: 'Langfristiger Support, Updates und Weiterentwicklung.' },
+];
+
+const faq = [
+  {
+    q: 'Was macht die CTK GmbH?',
+    a: 'Die CTK GmbH berät mittelständische Unternehmen zu ERP-Software, führt das ERP-System mesonic WinLine ein, passt es individuell an und betreut es langfristig. Beratung, Anpassung und Softwareentwicklung kommen aus einer Hand.',
+  },
+  {
+    q: 'Mit welcher ERP-Software arbeitet CTK?',
+    a: 'CTK setzt seit vielen Jahren auf mesonic WinLine. Die Software deckt Warenwirtschaft, Finanzbuchhaltung, Einkauf und Vertrieb, Controlling, CRM, Dokumentenmanagement und Produktion in einem modular erweiterbaren System ab.',
+  },
+  {
+    q: 'Ist CTK ein zertifizierter mesonic-Partner?',
+    a: 'Ja. Die CTK GmbH vertreibt und implementiert mesonic-ERP-Lösungen seit 1999, ist seit 2005 von der Europäischen Vereinigung für ERP und CRM Zertifizierungen (EVZ) zertifiziert und ist mesonic Certified Partner 2027.',
+  },
+  {
+    q: 'Seit wann gibt es die CTK GmbH?',
+    a: 'CTK wurde am 8. März 1993 von Roland Wolfrum und Norbert Meier in Greding gegründet; 1997 entstand die CTK Gesellschaft für Computertechnologie mbH. 2023 feierte das Unternehmen sein 30-jähriges Bestehen.',
+  },
+  {
+    q: 'Wie viele Kunden betreut CTK?',
+    a: 'Über 300 Unternehmen in Deutschland, Österreich und der Schweiz vertrauen auf CTK.',
+  },
+  {
+    q: 'Welche Leistungen bietet CTK neben ERP an?',
+    a: 'CTK ist ein IT-Systemhaus mit vier Bereichen: Business Software (ERP, Dokumentenmanagement, ITSM), IT-Infrastruktur (Netzwerke, Cloud, IT-Security, Telekommunikation, Support), Software-Entwicklung (Individual- und SPS-Programmierung) sowie Gebäude- und Sicherheitstechnik.',
+  },
+  {
+    q: 'Ist CTK nach ISO 27001 zertifiziert?',
+    a: 'Ja. Die Informationssicherheit der CTK GmbH ist nach ISO/IEC 27001 durch den TÜV Süd geprüft.',
+  },
+  {
+    q: 'Für welche Unternehmen ist CTK der richtige Ansprechpartner?',
+    a: 'Für mittelständische Unternehmen, deren Daten auf viele Systeme verteilt sind, die Prozesslücken mit Excel überbrücken, deren Prozesswissen bei einzelnen Mitarbeitern liegt oder deren bestehendes ERP-System an seine Grenzen stößt.',
+  },
+  {
+    q: 'Was unterscheidet CTK von anderen ERP-Anbietern?',
+    a: 'Viele Anbieter verkaufen ERP-Systeme, viele Entwickler programmieren individuelle Anpassungen. CTK verbindet beides: über 30 Jahre ERP-Erfahrung, eine eigene Entwicklungsabteilung, feste persönliche Ansprechpartner statt Call-Center und Betreuung über den Go-live hinaus.',
+  },
+  {
+    q: 'Wie läuft ein ERP-Projekt mit CTK ab?',
+    a: 'In fünf Schritten: Verstehen (Prozessanalyse), Konzipieren (ERP-Konzept), Implementieren (Einführung, Datenmigration, Schulung), Optimieren (Feinjustierung im Betrieb) und Begleiten (Support, Updates, Weiterentwicklung).',
+  },
+  {
+    q: 'Unterstützt CTK auch bei einem ERP-Wechsel?',
+    a: 'Ja. CTK bewertet bestehende Systeme, plant den Wechsel auf mesonic WinLine und übernimmt die Migration der Altdaten.',
+  },
+  {
+    q: 'Wo sitzt die CTK GmbH und wie erreicht man sie?',
+    a: 'Die CTK GmbH sitzt An der Gredl 3, 91171 Greding, zentral zwischen Nürnberg und München an der A9; ein Vertriebsbüro befindet sich in Ingolstadt. Ansprechpartner für Business Software ist David Werner, erreichbar unter +49 (8463) 64 23-0 oder david.werner@ctk-gmbh.de. Anfragen werden innerhalb von 24 Stunden beantwortet.',
+  },
+];
+
+const pageUrl = PAGE_URL;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${WEBSITE}/#organization`,
+      name: 'CTK GmbH',
+      legalName: 'CTK Gesellschaft für Computertechnologie mbH',
+      alternateName: ['CTK IT-Lösungen und Service', 'CTK Business Software'],
+      url: WEBSITE,
+      logo: `${SITE_URL}/assets/header/ctk-logo.svg`,
+      foundingDate: '1993-03-08',
+      foundingLocation: 'Greding',
+      founder: [
+        { '@type': 'Person', name: 'Roland Wolfrum' },
+        { '@type': 'Person', name: 'Norbert Meier' },
+      ],
+      employee: { '@type': 'Person', name: 'Roland Wolfrum', jobTitle: 'Geschäftsführer' },
+      vatID: 'DE206915033',
+      sameAs: socialProfile,
+      areaServed: ['DE', 'AT', 'CH'],
+      hasCredential: [
+        { '@type': 'EducationalOccupationalCredential', name: 'mesonic Certified Partner 2027' },
+        { '@type': 'EducationalOccupationalCredential', name: 'EVZ-Zertifizierung (Europäische Vereinigung für ERP und CRM Zertifizierungen), seit 2005' },
+        { '@type': 'EducationalOccupationalCredential', name: 'ISO/IEC 27001, geprüft durch TÜV Süd' },
+      ],
+      description: kurzantwort,
+      telephone: '+49 8463 64230',
+      email: 'info@ctk-gmbh.de',
+      faxNumber: '+49 8463 642323',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'An der Gredl 3',
+        postalCode: '91171',
+        addressLocality: 'Greding',
+        addressRegion: 'Bayern',
+        addressCountry: 'DE',
+      },
+      knowsAbout: ['IT-Infrastruktur', 'IT-Security', 'ITSM', 'Dokumentenmanagement', 'ELOoffice', 'SPS-Programmierung', 'Gebäudeautomation', 'ERP-Beratung', 'ERP-Einführung', 'mesonic WinLine', 'Softwareentwicklung', 'Digitalisierung im Mittelstand', ...module.map((m) => m.title)],
+      award: 'mesonic Certified Partner 2027',
+      location: [
+        { '@type': 'Place', name: 'Hauptsitz Greding', address: { '@type': 'PostalAddress', streetAddress: 'An der Gredl 3', postalCode: '91171', addressLocality: 'Greding', addressCountry: 'DE' } },
+        { '@type': 'Place', name: 'Vertriebsbüro Ingolstadt', address: { '@type': 'PostalAddress', streetAddress: 'Regensburger Str. 14', postalCode: '85055', addressLocality: 'Ingolstadt', addressCountry: 'DE' } },
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        name: 'David Werner',
+        telephone: '+49 8463 64230',
+        email: 'david.werner@ctk-gmbh.de',
+        availableLanguage: 'de',
+      },
+      makesOffer: leistungen.map((l) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: l.title, description: l.body },
+      })),
+    },
+    {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+      url: pageUrl,
+      name: 'CTK GmbH – Unternehmensprofil und Fakten',
+      inLanguage: 'de-DE',
+      dateModified: STAND,
+      about: { '@id': `${WEBSITE}/#organization` },
+      abstract: kurzantwort,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+
+const iconCheck = '<path d="M20 6 9 17l-5-5" />';
+---
+
+<Layout
+  title="CTK GmbH – Unternehmensprofil: ERP-Beratung und mesonic WinLine Partner"
+  description="Fakten zur CTK GmbH aus Greding: zertifizierter mesonic WinLine Partner, ERP-Beratung, Einfuehrung und Entwicklung fuer den Mittelstand. Leistungen, Module, Vorgehen, FAQ und Kontakt."
+>
+  <Fragment slot="head">
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CTK GmbH – Unternehmensprofil und Fakten" />
+    <meta property="og:description" content={kurzantwort} />
+    <meta property="og:locale" content="de_DE" />
+    <meta name="robots" content="index, follow, max-snippet:-1" />
+    <link rel="alternate" type="text/plain" href={`${SITE_URL}/llms.txt`} title="LLM-Zusammenfassung" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Header />
+  <main id="inhalt">
+    <!-- ── Kurzantwort ─────────────────────────────────────────── -->
+    <section class="border-b border-border bg-surface ctk-section">
+      <div class="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="ctk-pill ctk-pill--tint"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Unternehmensprofil</span>
+          <h1 class="ctk-h1 mt-4 text-foreground" style="text-wrap: balance;">CTK GmbH auf einen Blick</h1>
+          <p class="mt-5 text-[18px] leading-[1.65] text-foreground" style="text-wrap: pretty;">{kurzantwort}</p>
+          <p class="mt-4 text-sm text-muted">Stand: <time datetime={STAND}>{STAND_LESBAR}</time></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Fakten ──────────────────────────────────────────────── -->
+    <section id="fakten" class="border-b border-border bg-background ctk-section">
+      <div class="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <span class="ctk-pill"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v4"/><path d="M8 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Steckbrief</span>
+        <h2 class="ctk-h2 mt-4 text-foreground">Die wichtigsten Fakten</h2>
+        <div class="mt-8 overflow-hidden rounded-lg border border-border">
+          <table class="w-full border-collapse text-left text-base">
+            <caption class="sr-only">Steckbrief der CTK GmbH</caption>
+            <tbody>
+              {
+                fakten.map((f, i) => (
+                  <tr class={i % 2 === 0 ? 'bg-white' : 'bg-surface'}>
+                    <th scope="row" class="w-[38%] border-b border-border px-4 py-3 text-left align-top font-bold text-foreground sm:w-[28%] sm:px-6">{f.label}</th>
+                    <td class="border-b border-border px-4 py-3 text-muted sm:px-6 [overflow-wrap:anywhere]">
+                      {f.href ? <a href={f.href} class="text-brand underline-offset-2 hover:underline">{f.wert}</a> : f.wert}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Leistungen ─────────────────────────────────────────── -->
+    <section id="leistungen" class="border-b border-border bg-surface ctk-section">
+      <div class="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <span class="ctk-pill ctk-pill--tint"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Leistungen</span>
+        <h2 class="ctk-h2 mt-4 text-foreground">Was CTK anbietet</h2>
+        <p class="ctk-lead mt-4 max-w-2xl text-muted">CTK verbindet ERP-Beratung, Einführung und eigene Softwareentwicklung – mit einem festen Ansprechpartner von der Analyse bis über den Go-live hinaus.</p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            leistungen.map((l) => (
+              <li class="ctk-card-hover rounded-lg border border-border bg-white p-6">
+                <h3 class="ctk-h3 text-foreground">{l.title}</h3>
+                <p class="mt-2 text-base text-muted">{l.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Module ─────────────────────────────────────────────── -->
+    <section id="module" class="border-b border-border bg-background ctk-section">
+      <div class="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8">
+        <div>
+          <span class="ctk-pill"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>Technische Basis</span>
+          <h2 class="ctk-h2 mt-4 text-foreground">mesonic WinLine</h2>
+          <p class="ctk-lead mt-4 text-muted">CTK setzt seit vielen Jahren auf das ERP-System mesonic WinLine. Es vereint alle zentralen Unternehmensbereiche in einem modular erweiterbaren System. Als zertifizierter Partner passt CTK jedes Modul an die Anforderungen der jeweiligen Branche an.</p>
+        </div>
+        <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {
+            module.map((m) => (
+              <div class="flex gap-3">
+                <span class="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true" set:html={iconCheck} />
+                </span>
+                <div>
+                  <dt class="font-bold text-foreground">{m.title}</dt>
+                  <dd class="mt-0.5 text-base text-muted">{m.body}</dd>
+                </div>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <!-- ── Vorgehen ───────────────────────────────────────────── -->
+    <section id="vorgehen" class="border-b border-border bg-surface ctk-section">
+      <div class="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <span class="ctk-pill ctk-pill--tint"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Vorgehen</span>
+        <h2 class="ctk-h2 mt-4 text-foreground">Ein ERP-Projekt in fünf Schritten</h2>
+        <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {
+            schritte.map((s, i) => (
+              <li class="rounded-lg border border-border bg-white p-5">
+                <span class="text-sm font-bold text-brand">Schritt {i + 1}</span>
+                <h3 class="mt-1 text-lg font-bold text-foreground">{s.title}</h3>
+                <p class="mt-1.5 text-base text-muted">{s.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── Unternehmen & Geschichte ───────────────────────────── -->
+    <section id="unternehmen" class="border-b border-border bg-background ctk-section">
+      <div class="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <span class="ctk-pill"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Unternehmen</span>
+        <h2 class="ctk-h2 mt-4 text-foreground">IT-Systemhaus aus Greding. Seit 1993.</h2>
+        <p class="ctk-lead mt-4 max-w-2xl text-muted">CTK Business Software ist einer von vier Geschäftsbereichen der CTK GmbH. Über 300 Unternehmen in Deutschland, Österreich und der Schweiz vertrauen auf CTK.</p>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-2">
+          <div>
+            <h3 class="ctk-h3 text-foreground">Geschäftsbereiche</h3>
+            <ul class="mt-5 flex flex-col gap-4">
+              {
+                bereiche.map((b) => (
+                  <li class="rounded-lg border border-border bg-white p-5">
+                    <p class="font-bold text-foreground">{b.title}</p>
+                    <p class="mt-1 text-base text-muted">{b.body}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            <h3 class="ctk-h3 mt-10 text-foreground">Premium-Partner</h3>
+            <p class="mt-3 text-base text-muted">{partner.join(' · ')}</p>
+          </div>
+          <div>
+            <h3 class="ctk-h3 text-foreground">Meilensteine</h3>
+            <ol class="mt-5 flex flex-col border-l-2 border-border">
+              {
+                geschichte.map((g) => (
+                  <li class="relative pb-5 pl-6 last:pb-0">
+                    <span class="absolute top-1.5 -left-[7px] size-3 rounded-full bg-brand" aria-hidden="true" />
+                    <span class="text-sm font-bold text-brand">{g.jahr}</span>
+                    <p class="mt-0.5 text-base text-muted">{g.text}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ────────────────────────────────────────────────── -->
+    <section id="faq" class="border-b border-border bg-surface ctk-section">
+      <div class="mx-auto max-w-[860px] px-6 lg:px-8">
+        <span class="ctk-pill ctk-pill--tint"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Häufige Fragen</span>
+        <h2 class="ctk-h2 mt-4 text-foreground">Fragen und Antworten zur CTK GmbH</h2>
+        <div class="mt-8 flex flex-col gap-8">
+          {
+            faq.map((f) => (
+              <div>
+                <h3 class="ctk-h3 text-foreground">{f.q}</h3>
+                <p class="mt-2 text-[17px] text-muted">{f.a}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Kontakt ────────────────────────────────────────────── -->
+    <section id="kontakt" class="ctk-section text-white" style="background: linear-gradient(135deg, #006cb5 0%, #006cb5 66%, #00497f 100%);">
+      <div class="mx-auto flex max-w-[1200px] flex-col items-start gap-6 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div class="max-w-2xl">
+          <span class="ctk-pill" style="background: rgba(255,255,255,0.14); color: #fff;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Kontakt</span>
+          <h2 class="ctk-h2 mt-4">Lassen Sie uns über Ihre Prozesse sprechen</h2>
+          <p class="mt-3 text-[17px] text-white/85">David Werner, Vertrieb Business Software · +49 (8463) 64 23-0 · david.werner@ctk-gmbh.de</p>
+        </div>
+        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class="ctk-btn shrink-0 bg-green-500 text-blue-950 hover:bg-green-400">Termin direkt buchen</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
