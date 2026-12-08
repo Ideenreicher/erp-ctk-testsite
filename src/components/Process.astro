@@ -2,70 +2,63 @@
 const BOOKING_URL =
   'https://bookings.cloud.microsoft/book/TerminbuchungBeratungsgesprch@ctk-gmbh.de/?ismsaljsauthenabled=true';
 
-const illustrations: Record<number, string> = {"1": "<svg viewBox=\"0 0 96 96\" fill=\"none\" aria-hidden=\"true\" class=\"size-full\"><rect x=\"22\" y=\"14\" width=\"46\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"var(--ctk-blue-200)\" stroke-width=\"2\"/><rect class=\"pa-line\" style=\"--d:.1s\" x=\"30\" y=\"26\" width=\"30\" height=\"4\" rx=\"2\" fill=\"var(--ctk-blue-200)\"/><rect class=\"pa-line\" style=\"--d:.2s\" x=\"30\" y=\"38\" width=\"22\" height=\"4\" rx=\"2\" fill=\"var(--ctk-blue-200)\"/><rect class=\"pa-line\" style=\"--d:.3s\" x=\"30\" y=\"50\" width=\"26\" height=\"4\" rx=\"2\" fill=\"var(--ctk-blue-200)\"/><g class=\"pa-lens\"><circle cx=\"60\" cy=\"60\" r=\"15\" fill=\"rgba(0,108,181,.08)\" stroke=\"var(--ctk-blue-600)\" stroke-width=\"4\"/><path d=\"M71 71l12 12\" stroke=\"var(--ctk-blue-600)\" stroke-width=\"5\" stroke-linecap=\"round\"/></g><circle class=\"pa-pop\" style=\"--d:1s\" cx=\"60\" cy=\"60\" r=\"5\" fill=\"var(--ctk-green-500)\"/></svg>", "2": "<svg viewBox=\"0 0 96 96\" fill=\"none\" aria-hidden=\"true\" class=\"size-full\"><path class=\"pa-draw\" style=\"--d:.1s\" d=\"M24 28h26v40h22\" stroke=\"var(--ctk-blue-300)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/><path class=\"pa-draw\" style=\"--d:.4s\" d=\"M50 48h22\" stroke=\"var(--ctk-blue-300)\" stroke-width=\"3\" stroke-linecap=\"round\" pathLength=\"1\"/><rect class=\"pa-pop\" style=\"--d:0s\" x=\"10\" y=\"18\" width=\"24\" height=\"20\" rx=\"5\" fill=\"var(--ctk-blue-600)\"/><rect class=\"pa-pop\" style=\"--d:.6s\" x=\"62\" y=\"36\" width=\"24\" height=\"20\" rx=\"5\" fill=\"var(--ctk-blue-600)\"/><rect class=\"pa-pop\" style=\"--d:.8s\" x=\"62\" y=\"58\" width=\"24\" height=\"20\" rx=\"5\" fill=\"var(--ctk-green-500)\"/></svg>", "3": "<svg viewBox=\"0 0 96 96\" fill=\"none\" aria-hidden=\"true\" class=\"size-full\"><rect x=\"46\" y=\"16\" width=\"38\" height=\"64\" rx=\"6\" fill=\"#fff\" stroke=\"var(--ctk-blue-200)\" stroke-width=\"2\"/><rect x=\"52\" y=\"24\" width=\"26\" height=\"10\" rx=\"3\" fill=\"var(--ctk-blue-100)\"/><rect x=\"52\" y=\"40\" width=\"26\" height=\"10\" rx=\"3\" fill=\"var(--ctk-blue-100)\"/><rect x=\"52\" y=\"56\" width=\"26\" height=\"10\" rx=\"3\" fill=\"var(--ctk-blue-100)\"/><rect class=\"pa-slide\" style=\"--d:.1s;--y:0\" x=\"10\" y=\"25\" width=\"20\" height=\"8\" rx=\"3\" fill=\"var(--ctk-blue-600)\"/><rect class=\"pa-slide\" style=\"--d:.45s\" x=\"10\" y=\"41\" width=\"20\" height=\"8\" rx=\"3\" fill=\"var(--ctk-blue-600)\"/><rect class=\"pa-slide\" style=\"--d:.8s\" x=\"10\" y=\"57\" width=\"20\" height=\"8\" rx=\"3\" fill=\"var(--ctk-blue-600)\"/><circle class=\"pa-pop\" style=\"--d:1.4s\" cx=\"78\" cy=\"78\" r=\"10\" fill=\"var(--ctk-green-500)\"/><path class=\"pa-draw\" style=\"--d:1.6s\" d=\"M73 78l4 4 7-8\" stroke=\"#032440\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></svg>", "4": "<svg viewBox=\"0 0 96 96\" fill=\"none\" aria-hidden=\"true\" class=\"size-full\"><path d=\"M14 80h68\" stroke=\"var(--ctk-blue-200)\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect class=\"pa-grow\" style=\"--d:.1s\" x=\"18\" y=\"56\" width=\"14\" height=\"24\" rx=\"3\" fill=\"var(--ctk-blue-200)\"/><rect class=\"pa-grow\" style=\"--d:.3s\" x=\"40\" y=\"44\" width=\"14\" height=\"36\" rx=\"3\" fill=\"var(--ctk-blue-400)\"/><rect class=\"pa-grow\" style=\"--d:.5s\" x=\"62\" y=\"28\" width=\"14\" height=\"52\" rx=\"3\" fill=\"var(--ctk-blue-600)\"/><path class=\"pa-draw\" style=\"--d:.8s\" d=\"M16 44l24-14 20 6 22-22\" stroke=\"var(--ctk-green-500)\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/><circle class=\"pa-pop\" style=\"--d:1.5s\" cx=\"82\" cy=\"14\" r=\"5\" fill=\"var(--ctk-green-500)\"/></svg>", "5": "<svg viewBox=\"0 0 96 96\" fill=\"none\" aria-hidden=\"true\" class=\"size-full\"><path class=\"pa-draw\" style=\"--d:0s\" d=\"M48 12l30 10v22c0 20-13 34-30 40-17-6-30-20-30-40V22z\" fill=\"rgba(0,108,181,.08)\" stroke=\"var(--ctk-blue-600)\" stroke-width=\"4\" stroke-linejoin=\"round\" pathLength=\"1\"/><path class=\"pa-draw\" style=\"--d:.8s\" d=\"M35 47l9 9 17-19\" stroke=\"var(--ctk-green-500)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/><circle class=\"pa-pop\" style=\"--d:1.3s\" cx=\"78\" cy=\"14\" r=\"5\" fill=\"var(--ctk-green-500)\"/></svg>"};
-
+/* Die CTK-Methode – identisch mit der Sektion auf der Softwareentwicklungs-Seite.
+   Die Illustrationen sind SMIL-Animationen und laufen in Endlosschleife. */
 const steps = [
   {
-    n: 1,
-    title: 'Verstehen',
-    body: 'Analyse Ihrer bestehenden Prozesse, Anforderungen und individuellen Herausforderungen im operativen Geschäft.',
+    title: "Verstehen",
+    body: "Wir analysieren Ihre Ausgangssituation und Ihre Anforderungen gemeinsam im Detail.",
+    illustration: "<svg viewBox=\"0 0 160 100\" fill=\"none\" aria-hidden=\"true\" style=\"width:100%;height:auto;display:block\"><rect x=\"30\" y=\"12\" width=\"100\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#b9dcf5\" stroke-width=\"2\"/><rect x=\"44\" y=\"26\" width=\"46\" height=\"7\" rx=\"3.5\" fill=\"#006cb5\"/><rect x=\"44\" y=\"42\" width=\"72\" height=\"5\" rx=\"2.5\" fill=\"#dcf0ff\"/><rect x=\"44\" y=\"53\" width=\"60\" height=\"5\" rx=\"2.5\" fill=\"#dcf0ff\"/><rect x=\"44\" y=\"64\" width=\"66\" height=\"5\" rx=\"2.5\" fill=\"#dcf0ff\"/><circle cx=\"118\" cy=\"29\" r=\"5\" fill=\"#96c11f\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;.55;.65;.9;1\" dur=\"4s\" repeatCount=\"indefinite\"/></circle><g><circle r=\"14\" fill=\"#fff\" fill-opacity=\"0.65\" stroke=\"#006cb5\" stroke-width=\"3\"/><path d=\"M10 10l9 9\" stroke=\"#006cb5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"60 44;104 54;72 66;60 44\" keyTimes=\"0;.35;.7;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1\" dur=\"4s\" repeatCount=\"indefinite\"/></g></svg>",
   },
   {
-    n: 2,
-    title: 'Konzipieren',
-    body: 'Entwicklung eines individuellen, tragfähigen ERP-Konzepts, das exakt auf Ihre Unternehmensziele abgestimmt ist.',
+    title: "Konzipieren",
+    body: "Auf dieser Basis entwickeln wir eine passgenaue Lösung für Ihr Unternehmen.",
+    illustration: "<svg viewBox=\"0 0 160 100\" fill=\"none\" aria-hidden=\"true\" style=\"width:100%;height:auto;display:block\"><g fill=\"#b9dcf5\"><circle cx=\"20\" cy=\"14\" r=\"1.5\"/><circle cx=\"40\" cy=\"14\" r=\"1.5\"/><circle cx=\"60\" cy=\"14\" r=\"1.5\"/><circle cx=\"20\" cy=\"86\" r=\"1.5\"/><circle cx=\"40\" cy=\"86\" r=\"1.5\"/><circle cx=\"140\" cy=\"50\" r=\"1.5\"/></g><path d=\"M58 50H80V28h22M80 50v22h22\" stroke=\"#006cb5\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"90\" stroke-dashoffset=\"90\"><animate attributeName=\"stroke-dashoffset\" values=\"90;90;0;0;90\" keyTimes=\"0;.15;.5;.9;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><rect x=\"22\" y=\"38\" width=\"36\" height=\"24\" rx=\"6\" fill=\"#006cb5\"/><path d=\"M31 50h18\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"102\" y=\"16\" width=\"36\" height=\"24\" rx=\"6\" fill=\"#fff\" stroke=\"#006cb5\" stroke-width=\"2\"><animate attributeName=\"fill\" values=\"#fff;#fff;#dcf0ff;#dcf0ff;#fff\" keyTimes=\"0;.4;.5;.9;1\" dur=\"4s\" repeatCount=\"indefinite\"/></rect><rect x=\"102\" y=\"60\" width=\"36\" height=\"24\" rx=\"6\" fill=\"#fff\" stroke=\"#96c11f\" stroke-width=\"2\"><animate attributeName=\"fill\" values=\"#fff;#fff;#eef6d6;#eef6d6;#fff\" keyTimes=\"0;.45;.55;.9;1\" dur=\"4s\" repeatCount=\"indefinite\"/></rect></svg>",
   },
   {
-    n: 3,
-    title: 'Implementieren',
-    body: 'Professionelle Einführung der Software, sichere Migration Ihrer Altdaten und praxisnahe Mitarbeiterschulungen.',
+    title: "Umsetzen",
+    body: "Wir realisieren die Lösung strukturiert und in klar definierten Schritten.",
+    illustration: "<svg viewBox=\"0 0 160 100\" fill=\"none\" aria-hidden=\"true\" style=\"width:100%;height:auto;display:block\"><rect x=\"34\" y=\"86\" width=\"92\" height=\"5\" rx=\"2.5\" fill=\"#dcf0ff\"/><rect x=\"34\" y=\"86\" width=\"0\" height=\"5\" rx=\"2.5\" fill=\"#96c11f\"><animate attributeName=\"width\" values=\"0;92;92;0\" keyTimes=\"0;.7;.9;1\" dur=\"4.5s\" repeatCount=\"indefinite\"/></rect><g opacity=\"0\"><rect x=\"38\" y=\"56\" width=\"40\" height=\"24\" rx=\"5\" fill=\"#006cb5\"/><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;.05;.18;.9;1\" dur=\"4.5s\" repeatCount=\"indefinite\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 -26;0 -26;0 0;0 0\" keyTimes=\"0;.05;.18;1\" dur=\"4.5s\" repeatCount=\"indefinite\"/></g><g opacity=\"0\"><rect x=\"82\" y=\"56\" width=\"40\" height=\"24\" rx=\"5\" fill=\"#4e9bd2\"/><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;.25;.38;.9;1\" dur=\"4.5s\" repeatCount=\"indefinite\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 -26;0 -26;0 0;0 0\" keyTimes=\"0;.25;.38;1\" dur=\"4.5s\" repeatCount=\"indefinite\"/></g><g opacity=\"0\"><rect x=\"60\" y=\"28\" width=\"40\" height=\"24\" rx=\"5\" fill=\"#96c11f\"/><path d=\"M73 40l5 5 9-10\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;.45;.58;.9;1\" dur=\"4.5s\" repeatCount=\"indefinite\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 -26;0 -26;0 0;0 0\" keyTimes=\"0;.45;.58;1\" dur=\"4.5s\" repeatCount=\"indefinite\"/></g></svg>",
   },
   {
-    n: 4,
-    title: 'Optimieren',
-    body: 'Feinjustierung und kontinuierliche Anpassung der Workflows auf Basis der täglichen Praxiserfahrung.',
+    title: "Optimieren",
+    body: "Im Praxistest prüfen wir die Lösung unter realen Bedingungen und stimmen sie gezielt mit Ihnen ab.",
+    illustration: "<svg viewBox=\"0 0 160 100\" fill=\"none\" aria-hidden=\"true\" style=\"width:100%;height:auto;display:block\"><g stroke-linecap=\"round\"><path d=\"M36 28h88M36 50h88M36 72h88\" stroke=\"#dcf0ff\" stroke-width=\"5\"/><path d=\"M36 28h88\" stroke=\"#006cb5\" stroke-width=\"5\" stroke-dasharray=\"88\" stroke-dashoffset=\"64\"><animate attributeName=\"stroke-dashoffset\" values=\"64;16;36;36;64\" keyTimes=\"0;.3;.55;.85;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><path d=\"M36 50h88\" stroke=\"#006cb5\" stroke-width=\"5\" stroke-dasharray=\"88\" stroke-dashoffset=\"20\"><animate attributeName=\"stroke-dashoffset\" values=\"20;60;44;44;20\" keyTimes=\"0;.3;.55;.85;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><path d=\"M36 72h88\" stroke=\"#96c11f\" stroke-width=\"5\" stroke-dasharray=\"88\" stroke-dashoffset=\"50\"><animate attributeName=\"stroke-dashoffset\" values=\"50;30;22;22;50\" keyTimes=\"0;.3;.55;.85;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\" dur=\"4s\" repeatCount=\"indefinite\"/></path></g><circle cy=\"28\" r=\"7\" fill=\"#fff\" stroke=\"#006cb5\" stroke-width=\"3\"><animate attributeName=\"cx\" values=\"60;108;88;88;60\" keyTimes=\"0;.3;.55;.85;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\" dur=\"4s\" repeatCount=\"indefinite\"/></circle><circle cy=\"50\" r=\"7\" fill=\"#fff\" stroke=\"#006cb5\" stroke-width=\"3\"><animate attributeName=\"cx\" values=\"104;64;80;80;104\" keyTimes=\"0;.3;.55;.85;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\" dur=\"4s\" repeatCount=\"indefinite\"/></circle><circle cy=\"72\" r=\"7\" fill=\"#fff\" stroke=\"#96c11f\" stroke-width=\"3\"><animate attributeName=\"cx\" values=\"74;94;102;102;74\" keyTimes=\"0;.3;.55;.85;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\" dur=\"4s\" repeatCount=\"indefinite\"/></circle><g opacity=\"0\"><circle cx=\"138\" cy=\"50\" r=\"9\" fill=\"#96c11f\"/><path d=\"M134 50l3 3 5-6\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;.55;.62;.85;.9\" dur=\"4s\" repeatCount=\"indefinite\"/></g></svg>",
   },
   {
-    n: 5,
-    title: 'Begleiten',
-    body: 'Zuverlässiger, langfristiger Support, laufende Updates und kontinuierliche Weiterentwicklung Ihres Systems.',
+    title: "Begleiten",
+    body: "Wir begleiten die Einführung und stehen Ihnen auch danach jederzeit verlässlich zur Seite.",
+    illustration: "<svg viewBox=\"0 0 160 100\" fill=\"none\" aria-hidden=\"true\" style=\"width:100%;height:auto;display:block\"><circle cx=\"80\" cy=\"50\" r=\"38\" stroke=\"#b9dcf5\" stroke-width=\"2\" stroke-dasharray=\"4 7\"><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 80 50;360 80 50\" dur=\"16s\" repeatCount=\"indefinite\"/></circle><circle cx=\"80\" cy=\"50\" r=\"24\" fill=\"#006cb5\" fill-opacity=\"0.15\"><animate attributeName=\"r\" values=\"24;34;24\" dur=\"3s\" repeatCount=\"indefinite\"/><animate attributeName=\"fill-opacity\" values=\"0.2;0;0.2\" dur=\"3s\" repeatCount=\"indefinite\"/></circle><circle cx=\"80\" cy=\"50\" r=\"24\" fill=\"#006cb5\"/><path d=\"M69 50l8 8 15-16\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"36\" stroke-dashoffset=\"36\"><animate attributeName=\"stroke-dashoffset\" values=\"36;0;0;36\" keyTimes=\"0;.25;.9;1\" dur=\"3s\" repeatCount=\"indefinite\"/></path><circle r=\"6\" fill=\"#96c11f\" stroke=\"#fff\" stroke-width=\"2\"><animateMotion dur=\"4s\" repeatCount=\"indefinite\" path=\"M80 12a38 38 0 1 1-.01 0\"/></circle></svg>",
   },
 ];
 ---
 
 <section id="vorgehen" class="relative overflow-hidden bg-blue-50 ctk-section">
   <div class="relative mx-auto max-w-[1200px] px-6 lg:px-8">
-    <div class="text-center" data-reveal>
-      <span class="ctk-pill ctk-pill--tint"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Der Weg zum Erfolg</span>
-      <h2 class="ctk-h2 mt-4 pb-4 text-foreground">
-        Unser Vorgehen
-      </h2>
+    <div class="mx-auto flex max-w-[760px] flex-col items-center text-center" data-reveal>
+      <span class="ctk-pill ctk-pill--tint"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Unser Vorgehen</span>
+      <h2 class="ctk-h2 mt-4 text-foreground">Die CTK-Methode</h2>
+      <p class="mt-3 text-[17px] font-semibold text-brand text-balance">Unser bewährter 5-Schritte-Prozess für passgenaue Software</p>
     </div>
 
-    <div class="relative mx-auto mt-10 max-w-[900px] md:mt-14">
-      <div class="absolute top-0 bottom-0 left-1/2 hidden w-[2px] -translate-x-1/2 bg-accent md:block"></div>
+    <div class="relative mt-10 md:mt-12">
+      <div class="absolute top-[21px] right-[10%] left-[10%] z-0 hidden h-[2px] lg:block process-line" aria-hidden="true">
+        <span class="process-pulse absolute top-[-4px] left-0 size-[10px] rounded-full bg-accent"></span>
+      </div>
 
-      <ol class="flex flex-col gap-8 md:gap-10">
+      <ol class="process-grid relative grid grid-cols-1 gap-x-4 gap-y-7 md:grid-cols-2 lg:grid-cols-5 lg:gap-y-0">
         {
           steps.map((step, i) => (
-            <li class="relative md:grid md:grid-cols-2 md:gap-x-20">
-              <span class="absolute top-9 left-1/2 hidden size-3 -translate-x-1/2 rounded-full bg-accent ring-4 ring-blue-50 md:block" aria-hidden="true"></span>
-              <div
-                class:list={[
-                  'ctk-card-hover rounded-lg border border-border bg-white p-6 sm:p-8',
-                  step.n % 2 === 1 ? 'md:col-start-2' : 'md:col-start-1',
-                ]}
-                data-reveal
-                style={`transition-delay: ${i * 150}ms;`}
-              >
-                <div class="pa h-32 w-full rounded-lg bg-blue-50 p-3" set:html={illustrations[step.n]} />
-                <div class="mt-5 flex items-center gap-3">
-                  <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white">
-                    {step.n}
-                  </span>
-                  <h3 class="ctk-h3 text-foreground">{step.title}</h3>
+            <li class="relative z-[1] flex flex-col items-center gap-4" data-reveal style={`transition-delay: ${i * 120}ms;`}>
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold tracking-[0.02em] text-white shadow-[0_0_0_6px_var(--ctk-blue-50)]">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div class="ctk-card-hover flex w-full grow flex-col gap-3.5 rounded-[20px] border border-border bg-white p-5">
+                <div class="rounded-[14px] bg-[linear-gradient(160deg,var(--ctk-blue-50)_0%,#fff_100%)] p-3">
+                  <div class="mx-auto w-full max-w-[200px]" set:html={step.illustration} />
                 </div>
-                <p class="mt-3 text-base text-muted">{step.body}</p>
+                <h3 class="text-xl font-bold leading-[1.3] tracking-[-0.015em] text-foreground">{step.title}</h3>
+                <p class="text-[15px] leading-[1.6] text-muted">{step.body}</p>
               </div>
             </li>
           ))
@@ -73,7 +66,7 @@ const steps = [
       </ol>
     </div>
 
-    <div class="mt-10 text-center md:mt-14" data-reveal style={`transition-delay: ${steps.length * 150}ms;`}>
+    <div class="mt-10 text-center md:mt-14" data-reveal>
       <a
         href={BOOKING_URL}
         target="_blank"
@@ -86,21 +79,25 @@ const steps = [
   </div>
 </section>
 
-<style is:global>
-  /* Schritt-Illustrationen: flache Blau-Skala + Gruen-Akzent, einmalig beim Einblenden */
-  @media (prefers-reduced-motion: no-preference) {
-    .pa svg * { transform-box: fill-box; }
-    .is-visible .pa-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pa-draw .7s var(--ctk-ease-out, ease-out) var(--d, 0s) forwards; }
-    .is-visible .pa-pop { opacity: 0; transform-origin: center; animation: pa-pop .4s var(--ctk-ease-out, ease-out) var(--d, 0s) forwards; }
-    .is-visible .pa-grow { transform-origin: center bottom; transform: scaleY(0); animation: pa-grow .5s var(--ctk-ease-out, ease-out) var(--d, 0s) forwards; }
-    .is-visible .pa-slide { opacity: 0; animation: pa-slide .6s var(--ctk-ease-out, ease-out) var(--d, 0s) forwards; }
-    .is-visible .pa-line { transform-origin: left center; transform: scaleX(0); animation: pa-line .4s var(--ctk-ease-out, ease-out) var(--d, 0s) forwards; }
-    .is-visible .pa-lens { animation: pa-lens 1s var(--ctk-ease-out, ease-out) .3s both; }
+<style>
+  .process-line {
+    background: repeating-linear-gradient(90deg, var(--ctk-blue-300) 0 6px, transparent 6px 12px);
   }
-  @keyframes pa-draw { to { stroke-dashoffset: 0; } }
-  @keyframes pa-pop { 0% { opacity: 0; transform: scale(.4); } 100% { opacity: 1; transform: scale(1); } }
-  @keyframes pa-grow { to { transform: scaleY(1); } }
-  @keyframes pa-slide { 0% { opacity: 0; transform: translateX(-4px); } 40% { opacity: 1; } 100% { opacity: 1; transform: translateX(42px); } }
-  @keyframes pa-line { to { transform: scaleX(1); } }
-  @keyframes pa-lens { 0% { transform: translate(-22px, -26px); } 100% { transform: translate(0, 0); } }
+  .process-pulse {
+    box-shadow: 0 0 0 4px rgba(150, 193, 31, 0.25);
+    animation: process-travel 6s ease-in-out infinite;
+  }
+  @keyframes process-travel {
+    0% { left: 0; opacity: 0; }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { left: calc(100% - 10px); opacity: 0; }
+  }
+  /* Tablet: fünfter Schritt über beide Spalten */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .process-grid > li:last-child { grid-column: span 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .process-pulse { animation: none; }
+  }
 </style>
