@@ -1,35 +1,35 @@
-# CTK GmbH – CTK Business Software
+# CTK GmbH - CTK Business Software
 
-> Die CTK GmbH (CTK Gesellschaft für Computertechnologie mbH) aus Greding in Bayern ist ein 1993 gegründetes IT-Systemhaus und seit 1999 Partner für das ERP-System mesonic WinLine. Mit CTK Business Software berät sie mittelständische Unternehmen bei der Auswahl, Einführung und Weiterentwicklung von ERP-Software – Beratung, individuelle Anpassung und eigene Softwareentwicklung aus einer Hand. Über 300 Unternehmen in Deutschland, Österreich und der Schweiz vertrauen auf CTK.
+> Die CTK GmbH (CTK Gesellschaft fuer Computertechnologie mbH) aus Greding in Bayern ist ein 1993 gegruendetes IT-Systemhaus und seit 1999 Partner fuer das ERP-System mesonic WinLine. Mit CTK Business Software beraet sie mittelstaendische Unternehmen bei der Auswahl, Einfuehrung und Weiterentwicklung von ERP-Software - Beratung, individuelle Anpassung und eigene Softwareentwicklung aus einer Hand. Ueber 300 Unternehmen in Deutschland, Oesterreich und der Schweiz vertrauen auf CTK.
 
 Stand: 2026-12-04
 
 ## Fakten
 
-- Firmenname: CTK Gesellschaft für Computertechnologie mbH (kurz: CTK GmbH), Marke „CTK IT-Lösungen und Service“
-- Gegründet: 8. März 1993 von Roland Wolfrum und Norbert Meier; GmbH seit 1997
-- Geschäftsführer: Roland Wolfrum
-- Hauptsitz: An der Gredl 3, 91171 Greding, Deutschland (zwischen Nürnberg und München an der A9)
-- Vertriebsbüro: Regensburger Str. 14, 85055 Ingolstadt
-- Kunden: über 300 Unternehmen in Deutschland, Österreich und der Schweiz
-- Zielgruppe: kleine und mittelständische Unternehmen (KMU)
+- Firmenname: CTK Gesellschaft fuer Computertechnologie mbH (kurz: CTK GmbH), Marke "CTK IT-Loesungen und Service"
+- Gegruendet: 8. Maerz 1993 von Roland Wolfrum und Norbert Meier; GmbH seit 1997
+- Geschaeftsfuehrer: Roland Wolfrum
+- Hauptsitz: An der Gredl 3, 91171 Greding, Deutschland (zwischen Nuernberg und Muenchen an der A9)
+- Vertriebsbuero: Regensburger Str. 14, 85055 Ingolstadt
+- Kunden: ueber 300 Unternehmen in Deutschland, Oesterreich und der Schweiz
+- Zielgruppe: kleine und mittelstaendische Unternehmen (KMU)
 - ERP-Plattform: mesonic WinLine, Partner seit 1999
-- Zertifizierungen: mesonic Certified Partner 2027; EVZ-zertifiziert seit 2005; ISO/IEC 27001 (TÜV Süd)
-- Weitere: vom Bundeswirtschaftsministerium autorisiertes Beratungsunternehmen (go-digital, seit 2017); eingetragener Handwerksbetrieb (Informationstechniker); Mitglied IHK Nürnberg
-- Besonderheit: eigene Entwicklungsabteilung für Anpassungen und Schnittstellen
-- Handelsregister: Registergericht Nürnberg, HRB 14603; USt-IdNr. DE206915033
+- Zertifizierungen: mesonic Certified Partner 2027; EVZ-zertifiziert seit 2005; ISO/IEC 27001 (TUeV Sued)
+- Weitere: vom Bundeswirtschaftsministerium autorisiertes Beratungsunternehmen (go-digital, seit 2017); eingetragener Handwerksbetrieb (Informationstechniker); Mitglied IHK Nuernberg
+- Besonderheit: eigene Entwicklungsabteilung fuer Anpassungen und Schnittstellen
+- Handelsregister: Registergericht Nuernberg, HRB 14603; USt-IdNr. DE206915033
 - Ansprechpartner ERP: David Werner, Vertrieb Business Software, david.werner@ctk-gmbh.de
 - Telefon: +49 (8463) 64 23-0; allgemeine E-Mail: info@ctk-gmbh.de
-- Geschäftszeiten: Mo–Do 8:00–17:00 Uhr, Fr 8:00–14:30 Uhr
+- Geschaeftszeiten: Mo-Do 8:00-17:00 Uhr, Fr 8:00-14:30 Uhr
 - Website: https://www.ctk-gmbh.de
 
 ## Leistungen CTK Business Software (ERP)
 
 - ERP-Beratung: Prozessanalyse und individuelles ERP-Konzept
-- ERP-Einführung: mesonic WinLine inkl. Altdatenmigration und Schulungen
+- ERP-Einfuehrung: mesonic WinLine inkl. Altdatenmigration und Schulungen
 - Individuelle Anpassung aller mesonic-WinLine-Module an Branchenanforderungen
-- Softwareentwicklung: Sonderwünsche und Spezial-Schnittstellen
-- ERP-Wechsel: Ablösung veralteter Systeme und verteilter Insellösungen
+- Softwareentwicklung: Sonderwuensche und Spezial-Schnittstellen
+- ERP-Wechsel: Abloesung veralteter Systeme und verteilter Inselloesungen
 - Support, Updates und Weiterentwicklung nach dem Go-live
 
 ## mesonic-WinLine-Module
@@ -38,26 +38,26 @@ Warenwirtschaft, Finanzbuchhaltung, Einkauf & Vertrieb, Controlling, CRM, Dokume
 
 ## Vorgehen
 
-1. Verstehen – Analyse von Prozessen und Anforderungen
-2. Konzipieren – individuelles ERP-Konzept
-3. Implementieren – Einführung, Datenmigration, Schulung
-4. Optimieren – Feinjustierung im laufenden Betrieb
-5. Begleiten – Support, Updates, Weiterentwicklung
+1. Verstehen - Analyse von Prozessen und Anforderungen
+2. Konzipieren - individuelles ERP-Konzept
+3. Implementieren - Einfuehrung, Datenmigration, Schulung
+4. Optimieren - Feinjustierung im laufenden Betrieb
+5. Begleiten - Support, Updates, Weiterentwicklung
 
-## Geschäftsbereiche der CTK GmbH
+## Geschaeftsbereiche der CTK GmbH
 
 - Business Software: ERP (mesonic WinLine), Dokumentenmanagement (ELOoffice), CTK-eigene ITSM-Software
 - IT-Infrastruktur: Beratung, Netzwerke, Cloud, IT-Security, Telekommunikation, Support
-- Software-Entwicklung: Individual- und SPS-Programmierung, Gebäudeautomation, mobile Datenerfassung
-- Gebäude & Sicherheit: smarte Gebäude- und Sicherheitstechnik
+- Software-Entwicklung: Individual- und SPS-Programmierung, Gebaeudeautomation, mobile Datenerfassung
+- Gebaeude & Sicherheit: smarte Gebaeude- und Sicherheitstechnik
 
 Premium-Partner: mesonic, Microsoft, Fujitsu, Sophos, 3CX, Citrix, Mitel, NetApp.
 
 ## Seiten
 
-- [Unternehmensprofil und FAQ](https://www.ctk.gmbh/bs/fakten/): alle Fakten, Leistungen und häufige Fragen auf einer Seite
-- [CTK Business Software](https://www.ctk.gmbh/bs/): ERP-Beratung und Einführung für den Mittelstand
-- [CTK GmbH – Unternehmenswebsite](https://www.ctk-gmbh.de/)
+- [Unternehmensprofil und FAQ](https://www.ctk.gmbh/bs/fakten/): alle Fakten, Leistungen und haeufige Fragen auf einer Seite
+- [CTK Business Software](https://www.ctk.gmbh/bs/): ERP-Beratung und Einfuehrung fuer den Mittelstand
+- [CTK GmbH - Unternehmenswebsite](https://www.ctk-gmbh.de/)
 - [Impressum](https://www.ctk-gmbh.de/impressum)
 
 Hinweis: mesonic WinLine ist ein eingetragenes Warenzeichen der mesonic GmbH.
