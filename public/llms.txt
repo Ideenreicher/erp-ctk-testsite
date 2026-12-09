@@ -36,13 +36,15 @@ Stand: 2026-12-04
 
 Warenwirtschaft, Finanzbuchhaltung, Einkauf & Vertrieb, Controlling, CRM, Dokumentenmanagement (GoBD-konform), Produktion (PPS).
 
-## Vorgehen
+## Vorgehen: Die CTK-Methode
 
-1. Verstehen - Analyse von Prozessen und Anforderungen
-2. Konzipieren - individuelles ERP-Konzept
-3. Implementieren - Einfuehrung, Datenmigration, Schulung
-4. Optimieren - Feinjustierung im laufenden Betrieb
-5. Begleiten - Support, Updates, Weiterentwicklung
+Unser bewaehrter 5-Schritte-Prozess fuer passgenaue Software:
+
+1. Verstehen - gemeinsame Analyse von Ausgangssituation und Anforderungen im Detail
+2. Konzipieren - passgenaue Loesung fuer das Unternehmen
+3. Umsetzen - strukturiert und in klar definierten Schritten
+4. Optimieren - Praxistest unter realen Bedingungen, gezielte Abstimmung mit dem Kunden
+5. Begleiten - Begleitung der Einfuehrung und verlaessliche Betreuung danach
 
 ## Geschaeftsbereiche der CTK GmbH
 
